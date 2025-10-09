@@ -15,10 +15,35 @@ export default function RequestFunction(props: any) {
         setData(json);
     }
 
-    request();
+    useEffect(
+        () => {
+            request();
+        }, 
+        []);
+
 
     return (
         <View>
+            {
+                data.length > 0 ?
+                    <FlatList 
+                        data={data}
+                        renderItem={({item}) => {
+
+                            return (
+                                <View>
+                                    <Text>{item['marca']}</Text>
+                                    <Text>{item['modelo']}</Text>
+                                    <Text>{item['anio']}</Text>
+                                </View>
+                            );
+                        }}
+                    />
+
+                :
+
+                    <ActivityIndicator size="large" />
+            }
             <Text>REQUEST.</Text>
         </View>
     );
