@@ -3,7 +3,7 @@
 // npm install @react-navigation/native-stack
 
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Button, StyleSheet, Text, View } from 'react-native';
 import { ClassExample } from './classes/ClassExample';
 import Doggy from './classes/DoggyComponent';
 import RequestFunction from './classes/RequestFunction';
@@ -34,6 +34,77 @@ export default function App() {
   );
 }
 
+// componentes para navegación 
+// al menos 3 componentes
+// 1 - directorio
+// 2 - los otros 2 para navegar
+
+export function Navigation() {
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen 
+          name="NavRoot"
+          component={NavRoot}
+        />
+        <Stack.Screen 
+          name="NavExample"
+          component={NavExample}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+
+function NavRoot({navigation} : any) {
+  return (
+    <View style={[
+      styles.ejemploContainer,
+      {
+        flexDirection: 'column'
+      }
+    ]}>
+
+        {/* 
+          FLEXBOX
+
+          flex - distribución arbitraria de espacio en pantalla
+          altura y anchura de la pantalla es igual a el total de valores flex de los elementos contenidos
+          el tamaño de cada elemento se proporciona con respecto a su valor flex y el flex total
+
+        */}
+
+        {/* 
+        <Text style={{height: 30, backgroundColor: 'white', flex: 20}}>TEXTO 1</Text>
+        <Text style={{height: 30, backgroundColor: 'purple', flex: 30}}>TEXTO 2</Text>
+        <Text style={{height: 30, backgroundColor: 'pink', flex: 50}}>TEXTO 3</Text>
+        */}
+
+        <Text style={{height: 30, backgroundColor: 'white'}}>TEXTO 1</Text>
+        <Text style={{height: 30, backgroundColor: 'purple'}}>TEXTO 2</Text>
+        <Text style={{height: 30, backgroundColor: 'pink', position:'absolute', top: 20, left: 30}}>TEXTO 3</Text>
+      {/* 
+      <Button 
+        title="NAVEGACION DEMO"
+        onPress={() => {
+          navigation.navigate("NavExample", {ejemplito : "EJEMPLO DE DATO ENVIADO"});
+        }}
+      />
+      */}
+    </View>
+  );
+}
+
+function NavExample({navigation, route}: any) {
+  return (
+    <View>
+      <Text>Nav example! {route.params.ejemplito}</Text>
+    </View>
+  );
+}
+
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -41,4 +112,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+
+  ejemploContainer: {
+    flex: 1,
+    backgroundColor: '#FFA600',
+    padding: 20,
+  }
 });

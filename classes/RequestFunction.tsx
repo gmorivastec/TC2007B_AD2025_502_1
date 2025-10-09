@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { View, Text, ActivityIndicator, FlatList } from 'react-native';
+import { View, Text, ActivityIndicator, FlatList, Pressable } from 'react-native';
 
 export default function RequestFunction(props: any) {
 
@@ -31,11 +31,17 @@ export default function RequestFunction(props: any) {
                         renderItem={({item}) => {
 
                             return (
-                                <View>
-                                    <Text>{item['marca']}</Text>
-                                    <Text>{item['modelo']}</Text>
-                                    <Text>{item['anio']}</Text>
-                                </View>
+                                <Pressable 
+                                    onPress={() => {
+                                        alert("ROW PRESIONADA");
+                                    }}
+                                >
+                                    <View>
+                                        <Text>{item['marca']}</Text>
+                                        <Text>{item['modelo']}</Text>
+                                        <Text>{item['anio']}</Text>
+                                    </View>
+                                </Pressable>
                             );
                         }}
                     />
